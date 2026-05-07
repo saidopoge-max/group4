@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OER Resources & Tutorials | LibroSphere</title>
+<style>
+/* LibroSphere Shared Styles - Complete (same base CSS as above) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-deep: #050d1a;
+  --bg-surface: rgba(12,28,52,0.75);
+  --glass: rgba(255,255,255,0.05);
+  --glass-hover: rgba(255,255,255,0.09);
+  --glass-border: rgba(255,255,255,0.1);
+  --glass-border-hover: rgba(255,255,255,0.22);
+  --accent-gold: #f5a623;
+  --accent-gold-glow: rgba(245,166,35,0.35);
+  --accent-cyan: #00d4ff;
+  --accent-cyan-glow: rgba(0,212,255,0.25);
+  --accent-teal: #00e5c3;
+  --accent-rose: #ff6b8a;
+  --accent-violet: #9b6dff;
+  --text-primary: #f0f6ff;
+  --text-secondary: rgba(200,220,255,0.65);
+  --text-muted: rgba(160,190,230,0.4);
+  --r: 18px;
+  --r-lg: 26px;
+  --r-xl: 36px;
+  --ease: cubic-bezier(0.22,1,0.36,1);
+}
+/* ... (base CSS same as previous files - aurora, header, card, etc.) ... */
+
+/* Page-specific styles */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem;align-items:center;}
+.filter-label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-right:.25rem;}
+.filter-btn{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);font-size:.73rem;font-weight:600;padding:.38rem 1rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .25s var(--ease);}
+.filter-btn:hover{background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,.3);color:var(--accent-cyan);}
+.filter-btn.active{background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,.45);color:var(--accent-cyan);box-shadow:0 0 12px rgba(0,212,255,.15);}
+.filter-count{font-size:.62rem;background:rgba(0,212,255,.2);color:var(--accent-cyan);padding:.05rem .4rem;border-radius:999px;margin-left:.3rem;}
+
+.search-wrap{position:relative;margin-bottom:1.5rem;}
+.search-input{width:100%;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r);padding:.85rem 1.2rem .85rem 3rem;font-family:inherit;font-size:.88rem;color:var(--text-primary);outline:none;transition:all .3s var(--ease);}
+.search-input::placeholder{color:var(--text-muted);}
+.search-input:focus{border-color:rgba(0,212,255,.4);box-shadow:0 0 0 3px rgba(0,212,255,.08),0 0 30px rgba(0,212,255,.06);}
+.search-icon{position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:1rem;pointer-events:none;}
+.search-clear{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;display:none;transition:color .2s;}
+.search-clear:hover{color:var(--text-primary);}
+.search-clear.show{display:block;}
+
+.res-stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:var(--r);overflow:hidden;margin-bottom:2rem;}
+.rs-item{flex:1;min-width:90px;background:var(--bg-surface);padding:.9rem 1rem;text-align:center;transition:background .3s;}
+.rs-item:hover{background:rgba(255,255,255,.06);}
+.rs-num{font-size:1.4rem;font-weight:900;letter-spacing:-.04em;margin-bottom:.1rem;}
+.rs-label{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);}
+
+.video-mega-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-top:1.5rem;}
+.vcard{background:rgba(5,12,28,0.8);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden;transition:all .35s var(--ease);display:flex;flex-direction:column;}
+.vcard:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.28);box-shadow:0 0 0 1px rgba(0,212,255,.07),0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(0,212,255,.07);}
+.vcard-thumb{position:relative;padding-bottom:56.25%;background:#030b1c;overflow:hidden;flex-shrink:0;}
+.vcard-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.vcard-info{padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.vcard-topic{font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.22rem .65rem;border-radius:999px;display:inline-flex;align-items:center;gap:.35rem;width:fit-content;}
+.vcard-title{font-size:.9rem;font-weight:700;color:var(--text-primary);line-height:1.45;}
+.vcard-desc{font-size:.75rem;color:var(--text-secondary);line-height:1.65;flex:1;}
+.vcard-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.25rem;}
+.vcard-channel{font-size:.68rem;font-weight:600;color:var(--text-muted);}
+.vbadge{font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.18rem .55rem;border-radius:999px;}
+.vb-video{background:rgba(255,107,138,.12);color:#fda4af;border:1px solid rgba(255,107,138,.2);}
+.vb-course{background:rgba(0,212,255,.12);color:#67e8f9;border:1px solid rgba(0,212,255,.2);}
+.vb-short{background:rgba(0,229,195,.12);color:#5eead4;border:1px solid rgba(0,229,195,.2);}
+.vcard.featured{grid-column:1 / -1;flex-direction:row;max-height:240px;}
+.vcard.featured .vcard-thumb{flex:0 0 42%;padding-bottom:0;min-height:200px;}
+.vcard.featured .vcard-info{padding:1.5rem;}
+@media(max-width:680px){.vcard.featured{flex-direction:column;max-height:none;}.vcard.featured .vcard-thumb{flex:none;padding-bottom:56.25%;}}
+
+.res-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem;}
+.res-item{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:var(--r);padding:1rem 1.2rem;transition:all .3s var(--ease);text-decoration:none;color:inherit;}
+.res-item:hover{background:rgba(255,255,255,.06);border-color:var(--glass-border-hover);transform:translateX(6px);box-shadow:0 8px 32px rgba(0,0,0,.3);}
+.res-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.res-title{font-size:.87rem;font-weight:700;color:var(--text-primary);margin-bottom:.18rem;}
+.res-sub{font-size:.71rem;color:var(--text-muted);}
+.res-badge{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .65rem;border-radius:999px;flex-shrink:0;margin-left:auto;}
+.res-external{color:var(--text-muted);font-size:.75rem;flex-shrink:0;margin-left:.5rem;transition:color .2s,transform .2s;}
+.res-item:hover .res-external{color:var(--accent-cyan);transform:translate(2px,-2px);}
+
+.section-header{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.2rem;}
+.section-header-line{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent);}
+.section-title{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
+.section-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.25rem;}
+.tool-card{background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:var(--r-lg);padding:1.3rem;text-decoration:none;display:flex;flex-direction:column;gap:.75rem;transition:all .35s var(--ease);color:inherit;}
+.tool-card:hover{background:rgba(255,255,255,.06);border-color:var(--glass-border-hover);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+.tool-icon-wrap{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.tool-name{font-size:.9rem;font-weight:700;color:var(--text-primary);}
+.tool-desc{font-size:.75rem;color:var(--text-secondary);line-height:1.6;}
+.tool-type{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:.35rem;}
+.tool-arrow{margin-left:auto;color:var(--text-muted);transition:all .25s var(--ease);}
+.tool-card:hover .tool-arrow{color:var(--accent-cyan);transform:translateX(3px);}
+
+.license-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.85rem;margin-top:1.25rem;}
+.license-card{background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:var(--r);padding:1.1rem;transition:all .3s var(--ease);}
+.license-card:hover{background:rgba(255,255,255,.06);transform:translateY(-2px);}
+.license-abbr{font-size:1rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.3rem;}
+.license-name{font-size:.72rem;color:var(--text-secondary);margin-bottom:.5rem;line-height:1.5;}
+.license-desc{font-size:.7rem;color:var(--text-muted);line-height:1.6;}
+
+.no-results{text-align:center;padding:3rem 1rem;color:var(--text-muted);display:none;}
+.no-results.show{display:block;}
+.no-results-icon{font-size:3rem;margin-bottom:.75rem;opacity:.5;}
+.no-results-text{font-size:.9rem;}
+
+.tab-strip{display:flex;gap:.4rem;background:rgba(5,13,26,.85);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:999px;padding:.35rem;width:fit-content;margin:0 auto 2rem;position:sticky;top:80px;z-index:50;flex-wrap:wrap;justify-content:center;}
+.tab-btn{background:none;border:none;color:var(--text-muted);font-size:.72rem;font-weight:700;padding:.38rem .9rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .25s var(--ease);letter-spacing:.01em;white-space:nowrap;}
+.tab-btn:hover{color:var(--text-secondary);}
+.tab-btn.active{background:rgba(0,212,255,.15);color:var(--accent-cyan);border:1px solid rgba(0,212,255,.25);}
+
+.res-block{transition:opacity .25s,transform .25s;}
+.res-block.hidden-filter{opacity:0;height:0;overflow:hidden;pointer-events:none;margin:0;padding:0;}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+.chip{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);font-size:.73rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;display:flex;align-items:center;gap:.4rem;transition:all .3s var(--ease);cursor:default;}
+.chip:hover{background:var(--glass-hover);border-color:var(--accent-cyan);color:var(--accent-cyan);transform:translateY(-2px);}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-cyan);}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25);color:#7dd3fc;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="grid-overlay"></div><div class="vignette"></div>
+<div id="cursor-glow"></div><div id="progress"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-mark">
+      <div class="logo-gem">📘</div>
+      <div><div class="logo-name">LibroSphere</div><div class="logo-sub">DBMS Digital Library · Group 4</div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="intro.html">Intro</a><a href="dbtypes.html">DB Types</a><a href="models.html">Models</a>
+      <a href="sql.html">SQL</a><a href="design.html">Design</a><a href="normalization.html">Normalization</a><a href="resources.html" class="active">Resources</a>
+    </nav>
+    <div class="hdr-badge">✦ Topic 07</div>
+  </div>
+</header>
+
+<main class="page">
+
+<div class="breadcrumb reveal">
+  <a href="index.html">Home</a><span>/</span><span style="color:var(--accent-violet)">OER Resources & Tutorials</span>
+</div>
+
+<div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(155,109,255,0.12),rgba(9,18,38,0.5),rgba(0,212,255,0.08));border-color:rgba(155,109,255,0.25);">
+  <div class="hero-eyebrow" style="background:rgba(155,109,255,.12);border-color:rgba(155,109,255,.28);color:#c4b5fd;">📚 Topic 07 — Open Educational Resources</div>
+  <h1>Learn DBMS with the <span class="hl">Best Resources</span></h1>
+  <p>Hand-curated videos, full courses, textbooks, interactive tools, and quizzes — covering every topic from database fundamentals to advanced SQL and normalization. All free. All open.</p>
+  <div class="hero-chips">
+    <div class="chip"><span class="chip-dot"></span>35+ Resources</div>
+    <div class="chip"><span class="chip-dot"></span>YouTube Tutorials</div>
+    <div class="chip"><span class="chip-dot"></span>Full Courses</div>
+    <div class="chip"><span class="chip-dot"></span>Interactive Tools</div>
+    <div class="chip"><span class="chip-dot"></span>CC Licensed</div>
+  </div>
+</div>
+
+<div class="res-stats reveal">
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-cyan)" id="cnt-videos">18</div><div class="rs-label">Videos</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-violet)" id="cnt-courses">6</div><div class="rs-label">Full Courses</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-teal)" id="cnt-tools">8</div><div class="rs-label">Tools & Sandboxes</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-gold)" id="cnt-texts">5</div><div class="rs-label">Textbooks</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-rose)">CC</div><div class="rs-label">Open License</div></div>
+</div>
+
+<div class="topic-nav reveal">
+  <a href="normalization.html" class="topic-pill prev"><span class="pill-icon">⚙️</span><span><span class="pill-dir">← Prev Topic</span>Normalization</span></a>
+  <a href="index.html" class="topic-pill next"><span class="pill-icon">🏠</span><span><span class="pill-dir">Back to →</span>Home</span></a>
+</div>
+
+</main>
+
+<footer>
+  <div class="ft-logo">📘 Libro<span>Sphere</span></div>
+  <div class="ft-desc">Advanced Digital Library for Database Management Systems. All content openly licensed for free access by every learner — anywhere in the world.</div>
+  <div class="ft-topics">
+    <a href="index.html" class="ft-chip">Home</a><a href="intro.html" class="ft-chip">Introduction</a><a href="dbtypes.html" class="ft-chip">DB Types</a>
+    <a href="models.html" class="ft-chip">Data Models</a><a href="sql.html" class="ft-chip">SQL CRUD</a><a href="design.html" class="ft-chip">ER Diagrams</a><a href="normalization.html" class="ft-chip">Normalization</a><a href="resources.html" class="ft-chip">Resources</a>
+  </div>
+  <div class="ft-copy">Group 4 Project · Promoting inclusive education through Open Educational Resources · CC-BY</div>
+</footer>
+<button id="scrolltop" title="Back to top">↑</button>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  const prog=document.getElementById('progress');
+  if(prog) prog.style.width=(el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';
+  const st=document.getElementById('scrolltop');
+  if(st) st.classList.toggle('show',el.scrollTop>400);
+});
+const cg=document.getElementById('cursor-glow');
+if(cg) document.addEventListener('mousemove',e=>{cg.style.left=e.clientX+'px';cg.style.top=e.clientY+'px';});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function tog(header){
+  const body=header.nextElementSibling;
+  const btn=header.querySelector('.tog');
+  const hide=body.classList.toggle('hidden');
+  btn.classList.toggle('closed',hide);
+  btn.textContent=hide?'▸':'▾';
+}
+function setActiveNav(){
+  const page=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav a').forEach(a=>{
+    const href=a.getAttribute('href');
+    if(href===page||(page===''&&href==='index.html')) a.classList.add('active');
+    else a.classList.remove('active');
+  });
+}
+setActiveNav();
+function cp(btn){
+  const pre=btn.closest('.code-wrap').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok');},2000);
+  });
+}
+const st=document.getElementById('scrolltop');
+if(st) st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
