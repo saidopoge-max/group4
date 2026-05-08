@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OER Resources & Tutorials | LibroSphere</title>
 <style>
-/* LibroSphere Shared Styles - Complete (same base CSS as above) */
+/* LibroSphere Shared Styles - Complete */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
@@ -30,7 +30,146 @@
   --r-xl: 36px;
   --ease: cubic-bezier(0.22,1,0.36,1);
 }
-/* ... (base CSS same as previous files - aurora, header, card, etc.) ... */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg-deep);color:var(--text-primary);line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--accent-cyan);border-radius:99px}
+
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.aurora-blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.18;animation:auroraFloat 18s ease-in-out infinite alternate;}
+.aurora-blob:nth-child(1){width:700px;height:700px;background:radial-gradient(circle,#0057ff,transparent);top:-200px;left:-100px;animation-delay:0s;}
+.aurora-blob:nth-child(2){width:600px;height:600px;background:radial-gradient(circle,#00d4ff,transparent);top:30%;right:-150px;animation-delay:-5s;}
+.aurora-blob:nth-child(3){width:500px;height:500px;background:radial-gradient(circle,#9b6dff,transparent);bottom:-100px;left:20%;animation-delay:-10s;}
+.aurora-blob:nth-child(4){width:400px;height:400px;background:radial-gradient(circle,#00e5c3,transparent);top:60%;left:60%;animation-delay:-7s;}
+.aurora-blob:nth-child(5){width:350px;height:350px;background:radial-gradient(circle,#f5a623,transparent);top:10%;left:40%;animation-delay:-13s;opacity:0.1;}
+@keyframes auroraFloat{0%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-60px) scale(1.08);}66%{transform:translate(-30px,40px) scale(0.94);}100%{transform:translate(60px,20px) scale(1.04);}}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 50%,black 40%,transparent 80%);}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(5,13,26,0.7) 100%);}
+#cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.06) 0%,transparent 70%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out;}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:9999;background:linear-gradient(90deg,var(--accent-violet),var(--accent-cyan),var(--accent-gold));box-shadow:0 0 12px var(--accent-cyan);transition:width .1s linear;}
+
+header{position:sticky;top:0;z-index:900;background:rgba(5,13,26,0.82);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--glass-border);}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:1.5rem;height:68px;}
+.logo-mark{display:flex;align-items:center;gap:.85rem;text-decoration:none;flex-shrink:0;}
+.logo-gem{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px var(--accent-cyan-glow);transition:transform .4s var(--ease),box-shadow .4s;}
+.logo-mark:hover .logo-gem{transform:rotate(8deg) scale(1.08);box-shadow:0 0 32px var(--accent-cyan-glow);}
+.logo-name{font-size:1.2rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.03em;}
+.logo-sub{font-size:.62rem;color:var(--text-muted);font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+nav{display:flex;align-items:center;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--text-secondary);text-decoration:none;font-size:.78rem;font-weight:600;white-space:nowrap;padding:.38rem .9rem;border-radius:999px;transition:color .2s,background .2s;letter-spacing:.01em;position:relative;}
+nav a::after{content:'';position:absolute;bottom:6px;left:50%;transform:translateX(-50%) scaleX(0);width:16px;height:2px;border-radius:2px;background:var(--accent-cyan);transition:transform .3s var(--ease);}
+nav a:hover{color:var(--text-primary);background:var(--glass);}
+nav a:hover::after,nav a.active::after{transform:translateX(-50%) scaleX(1);}
+nav a.active{color:var(--accent-cyan);}
+.hdr-badge{flex-shrink:0;background:linear-gradient(135deg,var(--accent-gold),#e8820a);color:#1a0800;font-size:.68rem;font-weight:800;letter-spacing:.05em;padding:.3rem .9rem;border-radius:999px;white-space:nowrap;box-shadow:0 0 16px var(--accent-gold-glow);animation:pulseBadge 3s ease-in-out infinite;}
+@keyframes pulseBadge{0%,100%{box-shadow:0 0 16px var(--accent-gold-glow);}50%{box-shadow:0 0 28px var(--accent-gold-glow),0 0 8px rgba(245,166,35,0.5);}}
+
+.page{max-width:1200px;margin:0 auto;padding:2.5rem 2rem;position:relative;z-index:2;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+.card{background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:var(--r-xl);margin-bottom:1.5rem;backdrop-filter:blur(20px) saturate(160%);overflow:hidden;transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease);position:relative;}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,0.03) 0%,transparent 60%);pointer-events:none;}
+.card:hover{border-color:var(--glass-border-hover);box-shadow:0 0 0 1px rgba(0,212,255,0.08),0 24px 60px rgba(0,0,0,0.4);transform:translateY(-3px);}
+.card-header{padding:1.4rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--glass-border);cursor:pointer;user-select:none;transition:background .25s;}
+.card-header:hover{background:rgba(255,255,255,0.02);}
+.sec-num{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;letter-spacing:.04em;transition:transform .3s var(--ease);}
+.sec-num.gold{background:linear-gradient(135deg,rgba(245,166,35,.25),rgba(245,166,35,.1));color:var(--accent-gold);border:1px solid rgba(245,166,35,.3);}
+.sec-num.cyan{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,212,255,.05));color:var(--accent-cyan);border:1px solid rgba(0,212,255,.25);}
+.sec-num.violet{background:linear-gradient(135deg,rgba(155,109,255,.2),rgba(155,109,255,.05));color:var(--accent-violet);border:1px solid rgba(155,109,255,.25);}
+.sec-num.teal{background:linear-gradient(135deg,rgba(0,229,195,.2),rgba(0,229,195,.05));color:var(--accent-teal);border:1px solid rgba(0,229,195,.25);}
+.sec-num.rose{background:linear-gradient(135deg,rgba(255,107,138,.2),rgba(255,107,138,.05));color:var(--accent-rose);border:1px solid rgba(255,107,138,.25);}
+.card-header:hover .sec-num{transform:rotate(5deg) scale(1.08);}
+.sec-title{font-size:1.05rem;font-weight:700;color:var(--text-primary);flex:1;letter-spacing:-.015em;}
+.sec-sub{font-size:.72rem;color:var(--text-muted);font-weight:400;display:block;margin-top:2px;}
+.tog{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .3s var(--ease);}
+.tog:hover{background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,.4);color:var(--accent-cyan);}
+.tog.closed{transform:rotate(-90deg);}
+.card-body{padding:2rem;animation:bodyReveal .3s var(--ease) both;}
+@keyframes bodyReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.card-body.hidden{display:none;}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:1.25rem 0;}
+.tile{background:rgba(255,255,255,0.035);border:1px solid var(--glass-border);border-radius:var(--r);padding:1.1rem 1.15rem;transition:all .3s var(--ease);position:relative;overflow:hidden;}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.06),transparent);opacity:0;transition:opacity .3s;}
+.tile:hover{background:rgba(255,255,255,0.06);border-color:rgba(0,212,255,.25);transform:translateY(-2px);}
+.tile:hover::after{opacity:1;}
+.tile-label{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.5rem;}
+.tile-val{font-size:.83rem;color:var(--text-secondary);line-height:1.6;}
+
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;}
+.tag{font-size:.7rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;letter-spacing:.03em;transition:all .2s var(--ease);cursor:default;}
+.tag:hover{transform:scale(1.05);}
+.tag.cyan{background:rgba(0,212,255,0.12);color:#67e8f9;border:1px solid rgba(0,212,255,0.25);}
+.tag.gold{background:rgba(245,166,35,0.12);color:#fcd34d;border:1px solid rgba(245,166,35,0.25);}
+.tag.teal{background:rgba(0,229,195,0.12);color:#5eead4;border:1px solid rgba(0,229,195,0.25);}
+.tag.violet{background:rgba(155,109,255,0.12);color:#c4b5fd;border:1px solid rgba(155,109,255,0.25);}
+.tag.rose{background:rgba(255,107,138,0.12);color:#fda4af;border:1px solid rgba(255,107,138,0.25);}
+
+.code-wrap{background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);overflow:hidden;margin:1.25rem 0;}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.06);}
+.code-dots{display:flex;gap:6px;}
+.code-dots span{width:10px;height:10px;border-radius:50%;}
+.d1{background:#ff5f57;}.d2{background:#ffbd2e;}.d3{background:#28ca42;}
+.code-lang{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);}
+.copy-btn{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.45);border-radius:6px;font-size:.68rem;font-weight:600;padding:.22rem .65rem;cursor:pointer;font-family:inherit;transition:all .2s;}
+.copy-btn:hover{background:rgba(0,212,255,0.2);border-color:rgba(0,212,255,.4);color:var(--accent-cyan);}
+.copy-btn.ok{color:#4ade80;border-color:rgba(74,222,128,.35);}
+pre{margin:0;padding:1.2rem 1.25rem;font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.8;color:#94a3b8;overflow-x:auto;}
+.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#475569;font-style:italic;}
+
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin:1.25rem 0;}
+.video-card{background:rgba(0,0,0,0.4);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden;transition:all .35s var(--ease);}
+.video-card:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.3);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+.video-thumb{position:relative;padding-bottom:56.25%;background:#0a1628;}
+.video-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.video-info{padding:1rem 1.1rem;}
+.video-title{font-size:.88rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem;}
+.video-meta{font-size:.7rem;color:var(--text-muted);display:flex;align-items:center;gap:.6rem;}
+.video-badge{font-size:.62rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;background:rgba(255,107,138,.15);color:#fda4af;border:1px solid rgba(255,107,138,.25);}
+
+.page-hero{border-radius:var(--r-xl);padding:3rem;margin-bottom:2rem;position:relative;overflow:hidden;border:1px solid var(--glass-border);}
+.page-hero::before{content:'';position:absolute;inset:0;pointer-events:none;}
+.page-hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25);color:#7dd3fc;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;margin-bottom:1rem;}
+.page-hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-.04em;line-height:1.15;margin-bottom:.9rem;}
+.page-hero h1 .hl{background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.page-hero p{color:var(--text-secondary);font-size:.95rem;max-width:520px;line-height:1.8;}
+
+.breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:var(--text-muted);margin-bottom:1.5rem;}
+.breadcrumb a{color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.breadcrumb a:hover{color:var(--accent-cyan);}
+.breadcrumb span{opacity:.4;}
+
+.topic-nav{display:flex;gap:.75rem;flex-wrap:wrap;margin:2rem 0;}
+.topic-pill{display:flex;align-items:center;gap:.6rem;background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:var(--r);padding:.85rem 1.2rem;text-decoration:none;color:var(--text-secondary);font-size:.82rem;font-weight:600;transition:all .3s var(--ease);flex:1;min-width:160px;}
+.topic-pill:hover{background:rgba(0,212,255,.08);border-color:rgba(0,212,255,.3);color:var(--accent-cyan);transform:translateY(-2px);}
+.topic-pill .pill-icon{font-size:1.1rem;flex-shrink:0;}
+.topic-pill .pill-dir{font-size:.62rem;color:var(--text-muted);display:block;margin-bottom:1px;}
+.topic-pill.prev .pill-dir::before{content:'← '}
+.topic-pill.next .pill-dir::before{content:'→ '}
+
+footer{background:rgba(5,13,26,0.95);border-top:1px solid var(--glass-border);border-radius:var(--r-xl) var(--r-xl) 0 0;margin-top:3rem;padding:3rem 2rem;text-align:center;position:relative;z-index:2;backdrop-filter:blur(20px);}
+.ft-logo{font-size:1.5rem;font-weight:900;color:var(--text-primary);letter-spacing:-.04em;margin-bottom:.4rem;}
+.ft-logo span{background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.ft-desc{font-size:.78rem;color:var(--text-muted);line-height:1.8;max-width:500px;margin:0 auto 1.25rem;}
+.ft-topics{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-bottom:1.25rem;}
+.ft-chip{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);font-size:.68rem;font-weight:600;padding:.25rem .68rem;border-radius:999px;transition:all .25s;cursor:pointer;text-decoration:none;}
+.ft-chip:hover{border-color:var(--accent-cyan);color:var(--accent-cyan);}
+.ft-copy{font-size:.7rem;color:rgba(255,255,255,0.2);}
+
+#scrolltop{position:fixed;bottom:2rem;right:2rem;z-index:800;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));border:none;color:white;font-size:16px;cursor:pointer;box-shadow:0 0 20px var(--accent-cyan-glow);opacity:0;transform:translateY(10px);transition:all .4s var(--ease);}
+#scrolltop.show{opacity:1;transform:translateY(0);}
+#scrolltop:hover{transform:translateY(-3px);box-shadow:0 0 30px var(--accent-cyan-glow);}
+
+@media(max-width:700px){
+  .page-hero{padding:2rem 1.5rem;}
+  .card-body{padding:1.35rem 1.25rem;}
+  .header-inner{padding:0 1rem;}
+  .hdr-badge{display:none;}
+  .page{padding:1.5rem 1rem;}
+  .video-grid{grid-template-columns:1fr;}
+}
 
 /* Page-specific styles */
 .filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem;align-items:center;}
@@ -55,7 +194,7 @@
 .rs-num{font-size:1.4rem;font-weight:900;letter-spacing:-.04em;margin-bottom:.1rem;}
 .rs-label{font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);}
 
-.video-mega-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-top:1.5rem;}
+.video-mega-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;margin-top:1.5rem;}
 .vcard{background:rgba(5,12,28,0.8);border:1px solid var(--glass-border);border-radius:var(--r-lg);overflow:hidden;transition:all .35s var(--ease);display:flex;flex-direction:column;}
 .vcard:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.28);box-shadow:0 0 0 1px rgba(0,212,255,.07),0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(0,212,255,.07);}
 .vcard-thumb{position:relative;padding-bottom:56.25%;background:#030b1c;overflow:hidden;flex-shrink:0;}
@@ -70,6 +209,8 @@
 .vb-video{background:rgba(255,107,138,.12);color:#fda4af;border:1px solid rgba(255,107,138,.2);}
 .vb-course{background:rgba(0,212,255,.12);color:#67e8f9;border:1px solid rgba(0,212,255,.2);}
 .vb-short{background:rgba(0,229,195,.12);color:#5eead4;border:1px solid rgba(0,229,195,.2);}
+.vb-quiz{background:rgba(245,166,35,.12);color:#fcd34d;border:1px solid rgba(245,166,35,.2);}
+.vb-interactive{background:rgba(155,109,255,.12);color:#c4b5fd;border:1px solid rgba(155,109,255,.2);}
 .vcard.featured{grid-column:1 / -1;flex-direction:row;max-height:240px;}
 .vcard.featured .vcard-thumb{flex:0 0 42%;padding-bottom:0;min-height:200px;}
 .vcard.featured .vcard-info{padding:1.5rem;}
@@ -85,9 +226,9 @@
 .res-external{color:var(--text-muted);font-size:.75rem;flex-shrink:0;margin-left:.5rem;transition:color .2s,transform .2s;}
 .res-item:hover .res-external{color:var(--accent-cyan);transform:translate(2px,-2px);}
 
-.section-header{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.2rem;}
+.section-header{display:flex;align-items:center;gap:1rem;margin:2rem 0 1.2rem;}
 .section-header-line{flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent);}
-.section-title{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
+.section-title{font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
 .section-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
 
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.25rem;}
@@ -99,6 +240,14 @@
 .tool-type{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:.35rem;}
 .tool-arrow{margin-left:auto;color:var(--text-muted);transition:all .25s var(--ease);}
 .tool-card:hover .tool-arrow{color:var(--accent-cyan);transform:translateX(3px);}
+
+.quiz-card{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);border-radius:var(--r-lg);padding:1.5rem;margin:1.25rem 0;transition:all .3s var(--ease);}
+.quiz-card:hover{background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.3);transform:translateY(-3px);}
+.quiz-title{font-size:1rem;font-weight:800;color:var(--text-primary);margin-bottom:.5rem;}
+.quiz-meta{font-size:.7rem;color:var(--text-muted);margin-bottom:1rem;}
+.quiz-questions{font-size:.8rem;color:var(--text-secondary);margin-bottom:1rem;}
+.quiz-btn{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet));border:none;color:white;font-size:.75rem;font-weight:700;padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .3s var(--ease);text-decoration:none;display:inline-block;}
+.quiz-btn:hover{transform:scale(1.02);box-shadow:0 0 20px var(--accent-cyan-glow);}
 
 .license-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.85rem;margin-top:1.25rem;}
 .license-card{background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:var(--r);padding:1.1rem;transition:all .3s var(--ease);}
@@ -157,24 +306,270 @@
 <div class="page-hero reveal" style="background:linear-gradient(135deg,rgba(155,109,255,0.12),rgba(9,18,38,0.5),rgba(0,212,255,0.08));border-color:rgba(155,109,255,0.25);">
   <div class="hero-eyebrow" style="background:rgba(155,109,255,.12);border-color:rgba(155,109,255,.28);color:#c4b5fd;">📚 Topic 07 — Open Educational Resources</div>
   <h1>Learn DBMS with the <span class="hl">Best Resources</span></h1>
-  <p>Hand-curated videos, full courses, textbooks, interactive tools, and quizzes — covering every topic from database fundamentals to advanced SQL and normalization. All free. All open.</p>
+  <p>Hand-curated videos, full courses, textbooks, interactive tools, quizzes, and practice platforms — covering every topic from database fundamentals to advanced SQL and normalization. All free. All open.</p>
   <div class="hero-chips">
-    <div class="chip"><span class="chip-dot"></span>35+ Resources</div>
+    <div class="chip"><span class="chip-dot"></span>45+ Resources</div>
     <div class="chip"><span class="chip-dot"></span>YouTube Tutorials</div>
     <div class="chip"><span class="chip-dot"></span>Full Courses</div>
     <div class="chip"><span class="chip-dot"></span>Interactive Tools</div>
+    <div class="chip"><span class="chip-dot"></span>Quizzes</div>
     <div class="chip"><span class="chip-dot"></span>CC Licensed</div>
   </div>
 </div>
 
+<!-- Stats Bar -->
 <div class="res-stats reveal">
-  <div class="rs-item"><div class="rs-num" style="color:var(--accent-cyan)" id="cnt-videos">18</div><div class="rs-label">Videos</div></div>
-  <div class="rs-item"><div class="rs-num" style="color:var(--accent-violet)" id="cnt-courses">6</div><div class="rs-label">Full Courses</div></div>
-  <div class="rs-item"><div class="rs-num" style="color:var(--accent-teal)" id="cnt-tools">8</div><div class="rs-label">Tools & Sandboxes</div></div>
-  <div class="rs-item"><div class="rs-num" style="color:var(--accent-gold)" id="cnt-texts">5</div><div class="rs-label">Textbooks</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-cyan)" id="cnt-videos">24</div><div class="rs-label">Videos</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-violet)" id="cnt-courses">12</div><div class="rs-label">Full Courses</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-teal)" id="cnt-tools">10</div><div class="rs-label">Tools & Sandboxes</div></div>
+  <div class="rs-item"><div class="rs-num" style="color:var(--accent-gold)" id="cnt-quizzes">8</div><div class="rs-label">Quizzes</div></div>
   <div class="rs-item"><div class="rs-num" style="color:var(--accent-rose)">CC</div><div class="rs-label">Open License</div></div>
 </div>
 
+<!-- Search and Filter -->
+<div class="reveal">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="res-search" placeholder="Search resources, topics, channels…">
+    <button class="search-clear" id="search-clear-btn">✕</button>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All <span class="filter-count">54</span></button>
+    <button class="filter-btn" data-filter="video">▶ Videos</button>
+    <button class="filter-btn" data-filter="course">📚 Courses</button>
+    <button class="filter-btn" data-filter="tool">🧪 Tools</button>
+    <button class="filter-btn" data-filter="quiz">🧠 Quizzes</button>
+    <button class="filter-btn" data-filter="text">📖 Textbooks</button>
+    <button class="filter-btn" data-filter="intro">🗄️ Intro DB</button>
+    <button class="filter-btn" data-filter="sql">💻 SQL</button>
+    <button class="filter-btn" data-filter="design">✏️ Design/ERD</button>
+    <button class="filter-btn" data-filter="normalization">⚙️ Normalization</button>
+  </div>
+</div>
+
+<!-- Tab Strip -->
+<div class="tab-strip reveal">
+  <button class="tab-btn active" onclick="scrollToSection('sec-featured')">⭐ Featured</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-courses')">📚 Courses</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-videos')">▶ Videos</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-quizzes')">🧠 Quizzes</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-tools')">🧪 Tools</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-texts')">📖 Textbooks</button>
+  <button class="tab-btn" onclick="scrollToSection('sec-practice')">💻 Practice</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: FEATURED COURSES
+═══════════════════════════════════════════ -->
+<div id="sec-featured" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(245,166,35,.12);color:#fcd34d;">⭐</div>
+  <div class="section-title">Featured — Must Watch Courses</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">⭐</div>
+    <div><div class="sec-title">Complete DBMS & SQL Courses</div><span class="sec-sub">Start here: the most comprehensive free courses available</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-mega-grid">
+      <div class="vcard featured res-block" data-tags="course video sql intro">
+        <div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/HXV3zeQKqGY" title="SQL Full Course" allowfullscreen loading="lazy"></iframe></div>
+        <div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL + DBMS</span><div class="vcard-title">SQL Tutorial – Full Database Course for Beginners</div><div class="vcard-desc">The definitive beginner-to-intermediate SQL course. Covers CREATE, INSERT, SELECT, UPDATE, DELETE, JOIN, aggregate functions, subqueries, and real database design from scratch. Perfect for complete beginners.</div><div class="vcard-meta"><span class="vbadge vb-course">Full Course</span><span class="vcard-channel">freeCodeCamp.org</span><span class="vbadge vb-short">⏱ 4h 20m</span><span class="vbadge vb-free">Free</span></div></div>
+      </div>
+      <div class="vcard res-block" data-tags="course video intro"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/wR0jg0eQsZA" title="DBMS Full Course" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(0,212,255,.12);color:#67e8f9;">🗄️ Intro</span><div class="vcard-title">Database Management System – Full Course</div><div class="vcard-desc">Complete DBMS theory: architecture, ER diagrams, relational algebra, normalization, transactions & concurrency. Great for exam prep.</div><div class="vcard-meta"><span class="vbadge vb-course">Full Course</span><span class="vcard-channel">freeCodeCamp.org</span><span class="vcard-dur">⏱ 4h 15m</span></div></div></div>
+      <div class="vcard res-block" data-tags="course video sql"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/7S_tz1z_5bA" title="MySQL Full Course" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL</span><div class="vcard-title">MySQL – The Full Course</div><div class="vcard-desc">Hands-on MySQL tutorial: install, create databases, write complex queries, stored procedures, indexes and more. Perfect companion to theory.</div><div class="vcard-meta"><span class="vbadge vb-course">Full Course</span><span class="vcard-channel">Programming with Mosh</span><span class="vcard-dur">⏱ 3h 10m</span></div></div></div>
+      <div class="vcard res-block" data-tags="course video design"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/xsg9BDiwiJE" title="Database Design Course" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(255,107,138,.12);color:#fda4af;">✏️ Design</span><div class="vcard-title">Database Design – Full Course</div><div class="vcard-desc">Everything about database design from scratch: conceptual, logical, and physical design. ER diagrams, normalization, constraints, keys, and more.</div><div class="vcard-meta"><span class="vbadge vb-course">Full Course</span><span class="vcard-channel">freeCodeCamp.org</span><span class="vcard-dur">⏱ 8h 20m</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: ALL COURSES
+═══════════════════════════════════════════ -->
+<div id="sec-courses" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(0,212,255,.12);color:#67e8f9;">📚</div>
+  <div class="section-title">All Courses — Free & Open</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">01</div>
+    <div><div class="sec-title">Complete Learning Paths</div><span class="sec-sub">From beginner to advanced — full courses from top educators</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-mega-grid">
+      <div class="vcard res-block" data-tags="course sql"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/p3qvj9hO_Bo" title="SQL in 60 Minutes" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL</span><div class="vcard-title">Learn SQL in 60 Minutes — Full Crash Course</div><div class="vcard-desc">Everything you need to know about SQL in one hour. SELECT, WHERE, JOIN, GROUP BY, subqueries. Concise and hands-on throughout.</div><div class="vcard-meta"><span class="vbadge vb-short">Crash Course</span><span class="vcard-channel">Web Dev Simplified</span><span class="vcard-dur">⏱ 57 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="course sql"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/4Z9KEBexzcM" title="Advanced SQL" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL</span><div class="vcard-title">Advanced SQL — Subqueries, CTEs, Window Functions</div><div class="vcard-desc">Go beyond the basics. Covers correlated subqueries, CTEs (WITH clause), CASE statements, and window functions like ROW_NUMBER and RANK.</div><div class="vcard-meta"><span class="vbadge vb-course">Advanced</span><span class="vcard-channel">Alex The Analyst</span><span class="vcard-dur">⏱ 44 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="course normalization"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/GFQaEYEc8_8" title="Normalization" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(0,212,255,.12);color:#67e8f9;">⚙️ Normalization</span><div class="vcard-title">Database Normalization — 1NF, 2NF, 3NF Deep Dive</div><div class="vcard-desc">Complete walkthrough of all three normal forms with real-world examples and before/after table transformations. Perfect for exam preparation.</div><div class="vcard-meta"><span class="vbadge vb-course">Full Course</span><span class="vcard-channel">Decomplexify</span><span class="vcard-dur">⏱ 42 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="course design"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/QpdhBUYk7Kk" title="ER Diagram Tutorial" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(255,107,138,.12);color:#fda4af;">✏️ Design</span><div class="vcard-title">ER Diagram Tutorial — How to Make an ERD</div><div class="vcard-desc">Step-by-step guide to building ER diagrams from scratch: identifying entities, attributes, relationships, primary keys, and mapping cardinality.</div><div class="vcard-meta"><span class="vbadge vb-course">Tutorial</span><span class="vcard-channel">Lucidchart</span><span class="vcard-dur">⏱ 16 min</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: VIDEO TUTORIALS
+═══════════════════════════════════════════ -->
+<div id="sec-videos" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(0,229,195,.12);color:#5eead4;">▶</div>
+  <div class="section-title">Video Tutorials — Quick Lessons</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">02</div>
+    <div><div class="sec-title">Bite-Sized Video Lessons</div><span class="sec-sub">Quick explanations of specific topics</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="video-mega-grid">
+      <div class="vcard res-block" data-tags="video sql"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/9yeOJ0ZMUYw" title="SQL Joins" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL</span><div class="vcard-title">SQL JOINs Explained — INNER, LEFT, RIGHT, FULL</div><div class="vcard-desc">Visual Venn diagrams and real queries to explain every type of JOIN. Includes common mistakes beginners make and how to avoid them.</div><div class="vcard-meta"><span class="vbadge vb-short">Quick</span><span class="vcard-channel">Socratica</span><span class="vcard-dur">⏱ 18 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="video sql"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/Cz3WcZLRaWc" title="SQL Aggregate Functions" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(245,166,35,.12);color:#fcd34d;">💻 SQL</span><div class="vcard-title">SQL Aggregate Functions — COUNT, SUM, AVG, GROUP BY</div><div class="vcard-desc">In-depth tutorial on aggregate functions: COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING. With practical business query examples.</div><div class="vcard-meta"><span class="vbadge vb-short">Tutorial</span><span class="vcard-channel">Programming with Mosh</span><span class="vcard-dur">⏱ 25 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="video intro"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/FR4QIeZaPeM" title="What is a Database?" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(0,212,255,.12);color:#67e8f9;">🗄️ Intro</span><div class="vcard-title">What is a Database? (Explained Simply)</div><div class="vcard-desc">A crystal-clear visual intro to what databases are, why we need them, and how they're different from spreadsheets. Perfect starting point.</div><div class="vcard-meta"><span class="vbadge vb-short">Quick</span><span class="vcard-channel">Socratica</span><span class="vcard-dur">⏱ 8 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="video dbtypes"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/ZS_kXvOeQ5Y" title="SQL vs NoSQL" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(155,109,255,.12);color:#c4b5fd;">🌐 DB Types</span><div class="vcard-title">SQL vs NoSQL — The Definitive Comparison</div><div class="vcard-desc">Deep-dive into when to use SQL vs NoSQL. Covers relational vs document, consistency, scalability trade-offs, and real project guidance.</div><div class="vcard-meta"><span class="vbadge vb-video">Video</span><span class="vcard-channel">Academind</span><span class="vcard-dur">⏱ 21 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="video normalization"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/J-drts3N1Co" title="Normalization Explained" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(0,212,255,.12);color:#67e8f9;">⚙️ Normalization</span><div class="vcard-title">Database Normalization — 1NF, 2NF, 3NF Explained</div><div class="vcard-desc">The clearest explanation of all three normal forms, with before-and-after table examples. Covers all three anomalies.</div><div class="vcard-meta"><span class="vbadge vb-video">Video</span><span class="vcard-channel">Neso Academy</span><span class="vcard-dur">⏱ 35 min</span></div></div></div>
+      <div class="vcard res-block" data-tags="video models"><div class="vcard-thumb"><iframe src="https://www.youtube.com/embed/qI_g1HUer0Y" title="Relational Database Concepts" allowfullscreen loading="lazy"></iframe></div><div class="vcard-info"><span class="vcard-topic" style="background:rgba(0,229,195,.12);color:#5eead4;">📐 Models</span><div class="vcard-title">Relational Database Concepts for Beginners</div><div class="vcard-desc">Tables, primary keys, foreign keys, relationships (1:1, 1:M, M:N), and how the relational model is the backbone of modern databases.</div><div class="vcard-meta"><span class="vbadge vb-video">Video</span><span class="vcard-channel">GeeksforGeeks</span><span class="vcard-dur">⏱ 17 min</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: QUIZZES
+═══════════════════════════════════════════ -->
+<div id="sec-quizzes" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(245,166,35,.12);color:#fcd34d;">🧠</div>
+  <div class="section-title">Interactive Quizzes — Test Your Knowledge</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num gold">03</div>
+    <div><div class="sec-title">Practice Quizzes by Topic</div><span class="sec-sub">Test yourself and track your progress</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="tools-grid">
+      <a href="#" class="tool-card res-block" data-tags="quiz intro" onclick="openQuiz('intro')"><div class="tool-icon-wrap" style="background:rgba(0,212,255,.12)">🗄️</div><div><div class="tool-name">Intro to Databases Quiz</div><div class="tool-desc">10 questions · Basic concepts, DBMS vs file systems, vocabulary</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+      <a href="#" class="tool-card res-block" data-tags="quiz sql" onclick="openQuiz('sql')"><div class="tool-icon-wrap" style="background:rgba(245,166,35,.12)">💻</div><div><div class="tool-name">SQL CRUD Operations Quiz</div><div class="tool-desc">12 questions · SELECT, INSERT, UPDATE, DELETE, JOINs</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+      <a href="#" class="tool-card res-block" data-tags="quiz normalization" onclick="openQuiz('normalization')"><div class="tool-icon-wrap" style="background:rgba(0,212,255,.12)">⚙️</div><div><div class="tool-name">Normalization Quiz</div><div class="tool-desc">10 questions · 1NF, 2NF, 3NF, anomalies, dependencies</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+      <a href="#" class="tool-card res-block" data-tags="quiz design" onclick="openQuiz('design')"><div class="tool-icon-wrap" style="background:rgba(255,107,138,.12)">✏️</div><div><div class="tool-name">ER Diagram & Design Quiz</div><div class="tool-desc">10 questions · Entities, attributes, PK, FK, relationships</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+      <a href="#" class="tool-card res-block" data-tags="quiz dbtypes" onclick="openQuiz('dbtypes')"><div class="tool-icon-wrap" style="background:rgba(155,109,255,.12)">🌐</div><div><div class="tool-name">Types of Databases Quiz</div><div class="tool-desc">10 questions · Relational, NoSQL, Distributed, DBMS comparison</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+      <a href="#" class="tool-card res-block" data-tags="quiz models" onclick="openQuiz('models')"><div class="tool-icon-wrap" style="background:rgba(0,229,195,.12)">📐</div><div><div class="tool-name">Data Models Quiz</div><div class="tool-desc">10 questions · Relational, Hierarchical, Network models</div></div><div class="tool-type">Quiz <span class="tool-arrow">→</span></div></a>
+    </div>
+    
+    <!-- Quiz Modal / Popup -->
+    <div id="quizModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center;">
+      <div style="background:var(--bg-surface); border:1px solid var(--glass-border); border-radius:var(--r-xl); max-width:600px; width:90%; max-height:80vh; overflow-y:auto; padding:2rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 id="quizModalTitle" style="color:var(--accent-cyan);">Quiz</h3>
+          <button onclick="closeQuiz()" style="background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <div id="quizContent"></div>
+        <div id="quizResult" style="margin-top:1rem; padding:1rem; border-radius:var(--r); display:none;"></div>
+        <button id="quizSubmitBtn" onclick="submitQuiz()" style="background:linear-gradient(135deg,var(--accent-cyan),var(--accent-violet)); border:none; color:white; padding:.8rem 1.5rem; border-radius:999px; cursor:pointer; margin-top:1rem; width:100%; font-weight:700;">Submit Answers</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: INTERACTIVE TOOLS
+═══════════════════════════════════════════ -->
+<div id="sec-tools" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(155,109,255,.12);color:#c4b5fd;">🧪</div>
+  <div class="section-title">Interactive Tools & Sandboxes</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num violet">04</div>
+    <div><div class="sec-title">Practice, Build & Experiment</div><span class="sec-sub">Live SQL editors, diagram builders, quiz platforms</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="tools-grid">
+      <a href="https://sqliteonline.com" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,229,195,.12)">🗃️</div><div><div class="tool-name">SQLite Online</div><div class="tool-desc">Full in-browser SQLite database. Create tables, run CRUD queries, test JOINs instantly — no install needed.</div></div><div class="tool-type">Sandbox <span class="tool-arrow">→</span></div></a>
+      <a href="https://sqlzoo.net" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,212,255,.12)">🧩</div><div><div class="tool-name">SQLZoo</div><div class="tool-desc">Structured SQL exercises from beginner to advanced, auto-graded with instant feedback and hints.</div></div><div class="tool-type">Practice <span class="tool-arrow">→</span></div></a>
+      <a href="https://dbdiagram.io" target="_blank" class="tool-card res-block" data-tags="tool design"><div class="tool-icon-wrap" style="background:rgba(255,107,138,.12)">🎨</div><div><div class="tool-name">dbdiagram.io</div><div class="tool-desc">Design ER diagrams with a simple text DSL, auto-layout, and export to SQL/PDF/PNG.</div></div><div class="tool-type">ERD Builder <span class="tool-arrow">→</span></div></a>
+      <a href="https://drawsql.app" target="_blank" class="tool-card res-block" data-tags="tool design"><div class="tool-icon-wrap" style="background:rgba(245,166,35,.12)">✏️</div><div><div class="tool-name">DrawSQL</div><div class="tool-desc">Drag-and-drop visual schema designer with auto FK relationships and SQL export.</div></div><div class="tool-type">Schema Design <span class="tool-arrow">→</span></div></a>
+      <a href="https://www.w3schools.com/sql/trysql.asp?filename=trysql_select_all" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(155,109,255,.12)">▶</div><div><div class="tool-name">W3Schools Try SQL</div><div class="tool-desc">Embedded SQL editor pre-loaded with sample tables. Run any query and see results immediately.</div></div><div class="tool-type">Live Editor <span class="tool-arrow">→</span></div></a>
+      <a href="https://www.hackerrank.com/domains/sql" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,229,195,.12)">🏆</div><div><div class="tool-name">HackerRank SQL</div><div class="tool-desc">Competitive SQL practice with real-world problems, leaderboard, and certificates.</div></div><div class="tool-type">Challenges <span class="tool-arrow">→</span></div></a>
+      <a href="https://leetcode.com/problemset/database/" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,212,255,.12)">⚡</div><div><div class="tool-name">LeetCode Database</div><div class="tool-desc">Real SQL interview questions from top tech companies with automated testing.</div></div><div class="tool-type">Interview Prep <span class="tool-arrow">→</span></div></a>
+      <a href="https://www.db-fiddle.com/" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(245,166,35,.12)">🔧</div><div><div class="tool-name">DB Fiddle</div><div class="tool-desc">Online SQL playground supporting MySQL, PostgreSQL, SQLite. Share your queries via URL.</div></div><div class="tool-type">Sandbox <span class="tool-arrow">→</span></div></a>
+      <a href="https://www.postgresqltutorial.com/" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,229,195,.12)">🐘</div><div><div class="tool-name">PostgreSQL Tutorial</div><div class="tool-desc">Comprehensive PostgreSQL tutorial with interactive examples and practice exercises.</div></div><div class="tool-type">Tutorial <span class="tool-arrow">→</span></div></a>
+      <a href="https://www.mysqltutorial.org/" target="_blank" class="tool-card res-block" data-tags="tool sql"><div class="tool-icon-wrap" style="background:rgba(0,212,255,.12)">🐬</div><div><div class="tool-name">MySQL Tutorial</div><div class="tool-desc">Step-by-step MySQL tutorials with hundreds of examples and practice databases.</div></div><div class="tool-type">Tutorial <span class="tool-arrow">→</span></div></a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: TEXTBOOKS
+═══════════════════════════════════════════ -->
+<div id="sec-texts" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(0,212,255,.12);color:#67e8f9;">📖</div>
+  <div class="section-title">Textbooks & Reading Materials</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num cyan">05</div>
+    <div><div class="sec-title">Free Textbooks & Deep Reading</div><span class="sec-sub">Open-access books and reference documentation</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="res-list">
+      <a href="https://openstax.org/books/introduction-database" target="_blank" class="res-item res-block" data-tags="text intro sql"><div class="res-icon" style="background:rgba(0,212,255,.12)">📘</div><div style="flex:1"><div class="res-title">Introduction to Databases — OpenStax</div><div class="res-sub">Full textbook · Covers all DBMS theory from schema design to normalization · Peer-reviewed, freely available</div></div><span class="res-badge" style="background:rgba(0,212,255,.12);color:#67e8f9;">CC BY 4.0</span><span class="res-external">↗</span></a>
+      <a href="https://use-the-index-luke.com/" target="_blank" class="res-item res-block" data-tags="text sql"><div class="res-icon" style="background:rgba(245,166,35,.12)">📗</div><div style="flex:1"><div class="res-title">Use The Index, Luke! — SQL Indexing & Tuning</div><div class="res-sub">Free online book · Performance-focused guide to SQL, indexing, query plans · No vendor, pure SQL</div></div><span class="res-badge" style="background:rgba(245,166,35,.12);color:#fcd34d;">Free Book</span><span class="res-external">↗</span></a>
+      <a href="https://www.geeksforgeeks.org/dbms/" target="_blank" class="res-item res-block" data-tags="text intro"><div class="res-icon" style="background:rgba(0,229,195,.12)">📝</div><div style="flex:1"><div class="res-title">DBMS Complete Tutorial — GeeksforGeeks</div><div class="res-sub">Article series · All theory topics from intro to advanced with practice questions at the end of each</div></div><span class="res-badge" style="background:rgba(0,229,195,.12);color:#5eead4;">Free</span><span class="res-external">↗</span></a>
+      <a href="https://en.wikibooks.org/wiki/Database_Design" target="_blank" class="res-item res-block" data-tags="text design normalization"><div class="res-icon" style="background:rgba(155,109,255,.12)">📙</div><div style="flex:1"><div class="res-title">Database Design — Wikibooks</div><div class="res-sub">Open-source textbook · ER modeling, normalization, SQL, transactions · Community-maintained CC licensed</div></div><span class="res-badge" style="background:rgba(155,109,255,.12);color:#c4b5fd;">CC BY-SA</span><span class="res-external">↗</span></a>
+      <a href="https://www.sqltutorial.org/" target="_blank" class="res-item res-block" data-tags="text sql"><div class="res-icon" style="background:rgba(255,107,138,.12)">📕</div><div style="flex:1"><div class="res-title">SQL Tutorial — SQLTutorial.org</div><div class="res-sub">Comprehensive guide · Every SQL clause, function, and operator with live examples · Beginner-friendly structure</div></div><span class="res-badge" style="background:rgba(255,107,138,.12);color:#fda4af;">Free</span><span class="res-external">↗</span></a>
+      <a href="https://www.tutorialspoint.com/dbms/index.htm" target="_blank" class="res-item res-block" data-tags="text intro sql"><div class="res-icon" style="background:rgba(0,212,255,.12)">📚</div><div style="flex:1"><div class="res-title">DBMS Tutorial — TutorialsPoint</div><div class="res-sub">Complete DBMS reference with diagrams, examples, and easy-to-understand explanations</div></div><span class="res-badge" style="background:rgba(0,212,255,.12);color:#67e8f9;">Free</span><span class="res-external">↗</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION: PRACTICE PLATFORMS
+═══════════════════════════════════════════ -->
+<div id="sec-practice" class="section-header reveal">
+  <div class="section-icon" style="background:rgba(0,229,195,.12);color:#5eead4;">💻</div>
+  <div class="section-title">Practice Platforms & Challenges</div>
+  <div class="section-header-line"></div>
+</div>
+
+<div class="card reveal">
+  <div class="card-header" onclick="tog(this)">
+    <div class="sec-num teal">06</div>
+    <div><div class="sec-title">Hands-On Coding Practice</div><span class="sec-sub">Real problems, real solutions</span></div>
+    <button class="tog">▾</button>
+  </div>
+  <div class="card-body">
+    <div class="res-list">
+      <a href="https://www.codewars.com/" target="_blank" class="res-item res-block" data-tags="tool sql"><div class="res-icon" style="background:rgba(0,212,255,.12)">⚔️</div><div style="flex:1"><div class="res-title">CodeWars — SQL Challenges</div><div class="res-sub">Gamified coding challenges with SQL kata from 8kyu to 1kyu difficulty levels</div></div><span class="res-badge" style="background:rgba(0,212,255,.12);color:#67e8f9;">Practice</span><span class="res-external">↗</span></a>
+      <a href="https://www.sql-practice.com/" target="_blank" class="res-item res-block" data-tags="tool sql"><div class="res-icon" style="background:rgba(245,166,35,.12)">🏥</div><div style="flex:1"><div class="res-title">SQL Practice — Hospital Database</div><div class="res-sub">Real-world hospital database with 50+ exercises from basic to advanced</div></div><span class="res-badge" style="background:rgba(245,166,35,.12);color:#fcd34d;">Interactive</span><span class="res-external">↗</span></a>
+      <a href="https://www.datacamp.com/courses/intro-to-sql" target="_blank" class="res-item res-block" data-tags="course sql"><div class="res-icon" style="background:rgba(0,229,195,.12)">🐫</div><div style="flex:1"><div class="res-title">DataCamp — Intro to SQL (Free)</div><div class="res-sub">Interactive SQL course with in-browser coding exercises and instant feedback</div></div><span class="res-badge" style="background:rgba(0,229,195,.12);color:#5eead4;">Free Course</span><span class="res-external">↗</span></a>
+      <a href="https://www.khanacademy.org/computing/computer-programming/sql" target="_blank" class="res-item res-block" data-tags="course sql"><div class="res-icon" style="background:rgba(155,109,255,.12)">📐</div><div style="flex:1"><div class="res-title">Khan Academy — Intro to SQL</div><div class="res-sub">Free SQL course with interactive challenges and projects</div></div><span class="res-badge" style="background:rgba(155,109,255,.12);color:#c4b5fd;">Free</span><span class="res-external">↗</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- No Results -->
+<div class="no-results" id="no-results">
+  <div class="no-results-icon">🔍</div>
+  <div class="no-results-text">No resources found for "<span id="search-term-display"></span>"</div>
+  <div style="font-size:.78rem;color:var(--text-muted);margin-top:.5rem;">Try a different keyword or clear the filter.</div>
+</div>
+
+<!-- Topic Navigation -->
 <div class="topic-nav reveal">
   <a href="normalization.html" class="topic-pill prev"><span class="pill-icon">⚙️</span><span><span class="pill-dir">← Prev Topic</span>Normalization</span></a>
   <a href="index.html" class="topic-pill next"><span class="pill-icon">🏠</span><span><span class="pill-dir">Back to →</span>Home</span></a>
@@ -194,6 +589,7 @@
 <button id="scrolltop" title="Back to top">↑</button>
 
 <script>
+// Shared JS functions
 window.addEventListener('scroll',()=>{
   const el=document.documentElement;
   const prog=document.getElementById('progress');
@@ -230,6 +626,192 @@ function cp(btn){
 }
 const st=document.getElementById('scrolltop');
 if(st) st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY - 150;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  event.target.classList.add('active');
+  setTimeout(()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); event.target.classList.add('active');},100);
+}
+
+// Quiz Data
+const quizData = {
+  intro: { title: "Introduction to Databases Quiz", questions: [
+    { q: "What does DBMS stand for?", opts: ["Database Management Software", "Database Management System", "Data Basic Management System", "Digital Backup Management System"], ans: 1 },
+    { q: "Which of the following is NOT an advantage of DBMS over file systems?", opts: ["Reduced data redundancy", "Data consistency", "Faster file browsing", "Better security"], ans: 2 },
+    { q: "What is a primary key?", opts: ["A key that can be null", "A unique identifier for each row", "A key that can have duplicates", "A foreign reference"], ans: 1 },
+    { q: "Which term refers to a single row in a database table?", opts: ["Attribute", "Field", "Record/Tuple", "Schema"], ans: 2 },
+    { q: "What is a query?", opts: ["A type of database", "A question asked to the database", "A backup file", "A security protocol"], ans: 1 }
+  ]},
+  sql: { title: "SQL CRUD Operations Quiz", questions: [
+    { q: "Which SQL command is used to retrieve data?", opts: ["INSERT", "UPDATE", "SELECT", "DELETE"], ans: 2 },
+    { q: "What does the WHERE clause do?", opts: ["Sorts results", "Filters rows by condition", "Groups rows", "Joins tables"], ans: 1 },
+    { q: "Which command adds a new row to a table?", opts: ["CREATE", "UPDATE", "ALTER", "INSERT INTO"], ans: 3 },
+    { q: "What is a JOIN used for?", opts: ["To delete data", "To combine tables", "To create indexes", "To backup data"], ans: 1 },
+    { q: "Which statement modifies existing data?", opts: ["SELECT", "INSERT", "UPDATE", "DELETE"], ans: 2 }
+  ]},
+  normalization: { title: "Normalization Quiz", questions: [
+    { q: "What is the goal of normalization?", opts: ["Add more data", "Reduce redundancy and anomalies", "Increase query speed only", "Create more tables"], ans: 1 },
+    { q: "1NF requires that each cell contains:", opts: ["Multiple values", "A single atomic value", "Only numbers", "Foreign keys"], ans: 1 },
+    { q: "2NF eliminates which type of dependency?", opts: ["Transitive dependency", "Partial dependency", "Functional dependency", "Circular dependency"], ans: 1 },
+    { q: "3NF eliminates which type of dependency?", opts: ["Partial dependency", "Transitive dependency", "Multivalued dependency", "Circular dependency"], ans: 1 },
+    { q: "What is an update anomaly?", opts: ["Database crashing", "Having to update same data in multiple places", "Slow queries", "Missing indexes"], ans: 1 }
+  ]},
+  design: { title: "ER Diagram & Database Design Quiz", questions: [
+    { q: "What is an entity in an ER diagram?", opts: ["A property of an object", "A real-world object or concept", "A relationship between tables", "A type of query"], ans: 1 },
+    { q: "What does PK stand for?", opts: ["Public Key", "Primary Key", "Private Key", "Partial Key"], ans: 1 },
+    { q: "What is a foreign key?", opts: ["A key from another table", "A unique identifier", "A null value", "A composite key"], ans: 0 },
+    { q: "What cardinality means one-to-many?", opts: ["1:1", "1:M", "M:N", "M:1"], ans: 1 },
+    { q: "Which symbol represents a weak entity in ERD?", opts: ["Rectangle", "Double rectangle", "Ellipse", "Diamond"], ans: 1 }
+  ]},
+  dbtypes: { title: "Types of Databases Quiz", questions: [
+    { q: "Which is an example of a relational database?", opts: ["MongoDB", "MySQL", "Redis", "Cassandra"], ans: 1 },
+    { q: "What type of database is MongoDB?", opts: ["Relational", "Document-based NoSQL", "Key-Value", "Graph"], ans: 1 },
+    { q: "Which database is best for caching?", opts: ["PostgreSQL", "MongoDB", "Redis", "SQLite"], ans: 2 },
+    { q: "What does ACID stand for?", opts: ["Atomicity, Consistency, Isolation, Durability", "Accuracy, Completeness, Integrity, Durability", "Atomicity, Completeness, Isolation, Data", "Access, Control, Integrity, Data"], ans: 0 },
+    { q: "Which DBMS is commonly used for mobile apps?", opts: ["MySQL", "PostgreSQL", "SQLite", "Oracle"], ans: 2 }
+  ]},
+  models: { title: "Data Models Quiz", questions: [
+    { q: "Which data model uses a tree structure?", opts: ["Relational", "Hierarchical", "Network", "Object-oriented"], ans: 1 },
+    { q: "Which model allows many-to-many relationships?", opts: ["Hierarchical only", "Network only", "Both Hierarchical and Network", "Neither"], ans: 1 },
+    { q: "What is the most widely used data model today?", opts: ["Hierarchical", "Network", "Relational", "Object-oriented"], ans: 2 },
+    { q: "Who proposed the Relational Model?", opts: ["Charles Bachman", "E.F. Codd", "IBM", "Microsoft"], ans: 1 },
+    { q: "Which model uses tables (relations)?", opts: ["Hierarchical", "Network", "Relational", "All of the above"], ans: 2 }
+  ]}
+};
+
+let currentQuiz = null;
+
+function openQuiz(type) {
+  currentQuiz = type;
+  const quiz = quizData[type];
+  const modal = document.getElementById('quizModal');
+  const title = document.getElementById('quizModalTitle');
+  const content = document.getElementById('quizContent');
+  const result = document.getElementById('quizResult');
+  
+  title.textContent = quiz.title;
+  result.style.display = 'none';
+  
+  let html = '';
+  quiz.questions.forEach((q, i) => {
+    html += `<div style="margin-bottom:1.5rem; padding:1rem; background:rgba(255,255,255,0.03); border-radius:var(--r);">
+      <div style="font-weight:700; margin-bottom:.5rem;">${i+1}. ${q.q}</div>
+      <div class="quiz-opts" style="display:flex; flex-direction:column; gap:.5rem;">`;
+    q.opts.forEach((opt, optIdx) => {
+      html += `<label style="display:flex; align-items:center; gap:.5rem; cursor:pointer;">
+        <input type="radio" name="q${i}" value="${optIdx}" style="accent-color:var(--accent-cyan);">
+        <span style="color:var(--text-secondary);">${opt}</span>
+      </label>`;
+    });
+    html += `</div></div>`;
+  });
+  content.innerHTML = html;
+  modal.style.display = 'flex';
+}
+
+function closeQuiz() {
+  document.getElementById('quizModal').style.display = 'none';
+  currentQuiz = null;
+}
+
+function submitQuiz() {
+  if (!currentQuiz) return;
+  const quiz = quizData[currentQuiz];
+  let score = 0;
+  
+  for (let i = 0; i < quiz.questions.length; i++) {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (selected && parseInt(selected.value) === quiz.questions[i].ans) {
+      score++;
+    }
+  }
+  
+  const result = document.getElementById('quizResult');
+  result.innerHTML = `<div style="text-align:center;">
+    <div style="font-size:2rem; margin-bottom:.5rem;">${score}/${quiz.questions.length}</div>
+    <div style="font-weight:700; margin-bottom:.5rem;">${score === quiz.questions.length ? '🎉 Perfect! 🎉' : score >= quiz.questions.length/2 ? '👍 Good job!' : '📚 Keep studying!'}</div>
+    <div style="font-size:.8rem; color:var(--text-muted);">Review the material and try again to improve your score!</div>
+  </div>`;
+  result.style.display = 'block';
+}
+
+// Filter System
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allBlocks = document.querySelectorAll('.res-block');
+const searchInput = document.getElementById('res-search');
+const searchClear = document.getElementById('search-clear-btn');
+const noResults = document.getElementById('no-results');
+
+let activeFilter = 'all';
+let searchTerm = '';
+
+function applyFilters() {
+  let visCount = 0;
+  allBlocks.forEach(block => {
+    const tags = (block.dataset.tags || '').toLowerCase();
+    const text = block.textContent.toLowerCase();
+    const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+    const matchSearch = !searchTerm || text.includes(searchTerm);
+    const visible = matchFilter && matchSearch;
+    block.classList.toggle('hidden-filter', !visible);
+    if (visible) visCount++;
+  });
+  noResults.classList.toggle('show', visCount === 0);
+  document.getElementById('search-term-display').textContent = searchTerm;
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+searchInput.addEventListener('input', e => {
+  searchTerm = e.target.value.trim().toLowerCase();
+  searchClear.classList.toggle('show', searchTerm.length > 0);
+  applyFilters();
+});
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchTerm = '';
+  searchClear.classList.remove('show');
+  applyFilters();
+});
+
+// Counter Animation
+function countUp(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let n = 0;
+  const step = Math.ceil(target / 40);
+  const t = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = n;
+    if (n >= target) clearInterval(t);
+  }, 25);
+}
+
+const statsEl = document.querySelector('.res-stats');
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      countUp('cnt-videos', 24);
+      countUp('cnt-courses', 12);
+      countUp('cnt-tools', 10);
+      countUp('cnt-quizzes', 8);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+if (statsEl) statsObs.observe(statsEl);
 </script>
 </body>
 </html>
